@@ -1,0 +1,129 @@
+/* Общие стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Фон страницы */
+body {
+    background: #87CEEB;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Сцена для дома */
+.scene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Главный контейнер дома */
+.house {
+    position: relative;
+    width: 280px;
+    height: 300px;
+}
+
+/* ========== ОСНОВАНИЕ ДОМА (ПРЯМОУГОЛЬНИК) ========== */
+.house-base {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    background-color: #DEB887;
+    border: 1px solid #8B5A2B;
+    z-index: 1;
+}
+
+/* ========== КРЫША (ТРЕУГОЛЬНИК) ========== */
+.roof {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-bottom: 115px solid #B53A1E;
+    z-index: 2;
+}
+
+/* ========== КРУГЛОЕ ОКНО НА КРЫШЕ ========== */
+.round-window {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    background-color: #FFF9E6;
+    border-radius: 50%;
+    border: 3px solid #FFD966;
+    z-index: 3;
+    /* Расположение на крыше */
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Вертикальная перекладина окна */
+.window-cross {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 50%;
+    width: 2px;
+    background-color: #8B5A2B;
+    transform: translateX(-50%);
+}
+
+/* Горизонтальная перекладина окна */
+.round-window::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    right: 8px;
+    height: 2px;
+    background-color: #8B5A2B;
+    transform: translateY(-50%);
+}
+
+/* ========== ДЫМОХОД ЗА КРЫШЕЙ ========== */
+.chimney {
+    position: absolute;
+    width: 48px;
+    height: 100px;
+    background-color: #AA6C49;
+    border: 1px solid #7A3E24;
+    z-index: 1;
+    bottom: 200px;
+    right: 35px;
+}
+
+/* ========== ДВЕРЬ (ДОПОЛНИТЕЛЬНЫЙ ЭЛЕМЕНТ) ========== */
+.door {
+    position: absolute;
+    bottom: 0;
+    left: 35px;
+    width: 58px;
+    height: 100px;
+    background-color: #8B5A2B;
+    border: 1px solid #6B3E1A;
+    z-index: 5;
+}
+
+/* Ручка двери */
+.door-handle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 6px;
+    height: 6px;
+    background-color: #FFD966;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
